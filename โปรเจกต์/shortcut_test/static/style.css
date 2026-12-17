@@ -40,3 +40,14 @@ h1 { margin:10px 0; font-size:30px; }
 .status { display:inline-block; margin-top:8px; font-size:12px; font-weight:800; }
 .text-link { display:block; margin-top:18px; }
 @media(max-width:600px) { .card{padding:24px 18px}.options{grid-template-columns:1fr}.info{gap:22px}h1{font-size:24px} }
+
+/* หน้าเลือกหมวดแบบทดสอบ */
+.test-choices { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:28px 0 18px; text-align:left; }
+.test-choice { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:22px; border:1px solid var(--line); border-radius:15px; color:var(--ink); text-decoration:none; transition:.2s; }
+.test-choice:hover { border-color:var(--blue); background:var(--pale); transform:translateY(-2px); }
+.choice-icon { font-size:34px; }
+.choice-title { font-weight:800; font-size:17px; line-height:1.4; }
+.choice-desc { color:var(--muted); font-size:13px; line-height:1.6; min-height:42px; }
+.choice-count { color:var(--muted); font-size:12px; }
+.choice-action { margin-top:5px; color:var(--blue); font-weight:800; font-size:14px; }
+@media(max-width:650px) { .test-choices { grid-template-columns:1fr; } }

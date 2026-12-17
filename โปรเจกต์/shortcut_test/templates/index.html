@@ -3,22 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Keyboard Shortcut Test</title>
+  <title>เลือกแบบทดสอบ | IT Knowledge Test</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main class="card hero">
     <div class="eyebrow">LEARN • PRACTICE • IMPROVE</div>
-    <div class="keyboard-icon">⌨</div>
-    <h1>Keyboard Shortcut Test</h1>
-    <p class="subtitle">ทดสอบความรู้เกี่ยวกับคำสั่งลัดแป้นพิมพ์</p>
-    <div class="info">
-      <div><strong>10</strong><span>คำถาม</span></div>
-      <div><strong>4</strong><span>ตัวเลือก</span></div>
-      <div><strong>ทันที</strong><span>ทราบผลคะแนน</span></div>
+    <div class="keyboard-icon">💻</div>
+    <h1>IT Knowledge Test</h1>
+    <p class="subtitle">เลือกหมวดหมู่แบบทดสอบที่ต้องการ</p>
+    <div class="test-choices">
+      <a class="test-choice" href="{{ url_for('quiz', category='keyboard') }}">
+        <span class="choice-icon">⌨️</span><span class="choice-title">Keyboard Shortcut Test</span>
+        <span class="choice-desc">ทดสอบความรู้เกี่ยวกับคำสั่งลัดแป้นพิมพ์</span>
+        <span class="choice-count">{{ counts.keyboard }} คำถามในคลัง · สุ่มครั้งละ {{ questions_per_round }} ข้อ</span>
+        <span class="choice-action">เริ่มทำแบบทดสอบ →</span>
+      </a>
+      <a class="test-choice" href="{{ url_for('quiz', category='computer') }}">
+        <span class="choice-icon">🖥️</span><span class="choice-title">Computer Knowledge Test</span>
+        <span class="choice-desc">ทดสอบความรู้พื้นฐานเกี่ยวกับคอมพิวเตอร์</span>
+        <span class="choice-count">{{ counts.computer }} คำถามในคลัง · สุ่มครั้งละ {{ questions_per_round }} ข้อ</span>
+        <span class="choice-action">เริ่มทำแบบทดสอบ →</span>
+      </a>
+      <a class="test-choice" href="{{ url_for('quiz', category='network') }}">
+        <span class="choice-icon">🌐</span><span class="choice-title">Internet & Network Test</span>
+        <span class="choice-desc">ทดสอบความรู้เกี่ยวกับอินเทอร์เน็ตและระบบเครือข่าย</span>
+        <span class="choice-count">{{ counts.network }} คำถามในคลัง · สุ่มครั้งละ {{ questions_per_round }} ข้อ</span>
+        <span class="choice-action">เริ่มทำแบบทดสอบ →</span>
+      </a>
+      <a class="test-choice" href="{{ url_for('quiz', category='cyber') }}">
+        <span class="choice-icon">🔐</span><span class="choice-title">Cybersecurity Test</span>
+        <span class="choice-desc">ทดสอบความรู้ด้านความปลอดภัยไซเบอร์และการปกป้องข้อมูล</span>
+        <span class="choice-count">{{ counts.cyber }} คำถามในคลัง · สุ่มครั้งละ {{ questions_per_round }} ข้อ</span>
+        <span class="choice-action">เริ่มทำแบบทดสอบ →</span>
+      </a>
+      <a class="test-choice" href="{{ url_for('quiz', category='hardware') }}">
+        <span class="choice-icon">🧩</span><span class="choice-title">Computer Hardware Test</span>
+        <span class="choice-desc">ทดสอบความรู้เกี่ยวกับอุปกรณ์และส่วนประกอบคอมพิวเตอร์</span>
+        <span class="choice-count">{{ counts.hardware }} คำถามในคลัง · สุ่มครั้งละ {{ questions_per_round }} ข้อ</span>
+        <span class="choice-action">เริ่มทำแบบทดสอบ →</span>
+      </a>
     </div>
-    <a class="btn" href="{{ url_for('quiz') }}">เริ่มทำแบบทดสอบ <span>→</span></a>
-    <p class="hint">เลือกคำตอบที่ถูกต้องที่สุดในแต่ละข้อ</p>
+    <p class="hint">ทุกหมวดสุ่มคำถาม 10 ข้อ พร้อมจับเวลา ตรวจคะแนน และแสดงเฉลยทันที</p>
   </main>
 </body>
 </html>
