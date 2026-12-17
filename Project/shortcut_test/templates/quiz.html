@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบทดสอบ | Keyboard Shortcut Test</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card quiz-card">
+    <div class="quiz-top">
+      <a class="back" href="{{ url_for('index') }}">← หน้าแรก</a>
+      <div class="timer">เวลา <strong id="time">00:00</strong></div>
+    </div>
+    <h1>แบบทดสอบคำสั่งลัด</h1>
+    <p class="subtitle">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p>
+    <form action="{{ url_for('submit') }}" method="POST" id="quiz-form">
+      <input type="hidden" name="time_used" id="time_used" value="0">
+      {% for q in questions %}
+      <section class="question-box">
+        <div class="question-number">QUESTION {{ "%02d"|format(loop.index) }}</div>
+        <h3>{{ loop.index }}. {{ q.question }}</h3>
+        <div class="options">
+          {% for letter, value in [('A',q.opt_a),('B',q.opt_b),('C',q.opt_c),('D',q.opt_d)] %}
+          <label class="option">
+            <input type="radio" name="q_{{ q.id }}" value="{{ letter }}" required>
+            <span class="letter">{{ letter }}</span><span>{{ value }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+      <button class="btn submit-btn" type="submit">ส่งคำตอบและดูคะแนน →</button>
+    </form>
+  </main>
+  <script>
+    let seconds = 0;
+    const timeLabel = document.getElementById("time");
+    const timeInput = document.getElementById("time_used");
+    setInterval(() => {
+      seconds++;
+      timeLabel.textContent = String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0");
+      timeInput.value = seconds;
+    }, 1000);
+  </script>
+</body>
+</html>
