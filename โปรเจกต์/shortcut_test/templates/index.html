@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard Shortcut Test</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card hero">
+    <div class="eyebrow">LEARN • PRACTICE • IMPROVE</div>
+    <div class="keyboard-icon">⌨</div>
+    <h1>Keyboard Shortcut Test</h1>
+    <p class="subtitle">ทดสอบความรู้เกี่ยวกับคำสั่งลัดแป้นพิมพ์</p>
+    <div class="info">
+      <div><strong>10</strong><span>คำถาม</span></div>
+      <div><strong>4</strong><span>ตัวเลือก</span></div>
+      <div><strong>ทันที</strong><span>ทราบผลคะแนน</span></div>
+    </div>
+    <a class="btn" href="{{ url_for('quiz') }}">เริ่มทำแบบทดสอบ <span>→</span></a>
+    <p class="hint">เลือกคำตอบที่ถูกต้องที่สุดในแต่ละข้อ</p>
+  </main>
+</body>
+</html>

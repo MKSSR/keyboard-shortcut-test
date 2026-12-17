@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ผลคะแนน | Keyboard Shortcut Test</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card result-card">
+    <div class="eyebrow">YOUR RESULT</div>
+    <div class="keyboard-icon">🏁</div>
+    <h1>สรุปผลแบบทดสอบ</h1>
+    <p class="subtitle">คุณทำแบบทดสอบเสร็จเรียบร้อยแล้ว</p>
+    <div class="score-panel">
+      <div class="score">{{ score }}<small> / {{ total }}</small></div>
+      <div>คะแนนที่ได้รับ</div>
+      <div class="score-meta">ตอบถูก {{ score }} ข้อ · ตอบผิด {{ total-score }} ข้อ · ใช้เวลา {{ time_used }} วินาที</div>
+    </div>
+    <h2 class="review-title">เฉลยคำตอบ</h2>
+    {% for r in results %}
+    <section class="result-item {{ 'correct' if r.is_correct else 'wrong' }}">
+      <strong>{{ loop.index }}. {{ r.question }}</strong>
+      <p>คำตอบของคุณ: {{ r.user_answer }}</p>
+      <p>คำตอบที่ถูกต้อง: {{ r.correct_answer }}</p>
+      <span class="status">{{ 'ถูกต้อง' if r.is_correct else 'ไม่ถูกต้อง' }}</span>
+    </section>
+    {% endfor %}
+    <a class="btn" href="{{ url_for('quiz') }}">ทำแบบทดสอบอีกครั้ง ↻</a>
+    <a class="text-link" href="{{ url_for('index') }}">กลับหน้าหลัก</a>
+  </main>
+</body>
+</html>
